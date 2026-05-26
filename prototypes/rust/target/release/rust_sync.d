@@ -1,0 +1,1 @@
+/Users/outis/Desktop/Indra/context-sync/prototypes/rust/target/release/rust_sync: /Users/outis/Desktop/Indra/context-sync/prototypes/rust/build.rs /Users/outis/Desktop/Indra/context-sync/prototypes/rust/src/main.rs /Users/outis/Desktop/Indra/context-sync/prototypes/rust/target/release/build/rust_sync-2b48731d252c4caa/out/contextsync.rs

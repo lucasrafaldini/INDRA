@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package contextsync;
+
+// Optionally define go package for golang compilation
+option go_package = "./pb";
+
+// Represents a file modified by an agent
+message FileModification {
+    string file_path = 1;
+    string content = 2;       // The compressed/raw markdown content
+    string diff_hash = 3;     // Hash of the changes for quick comparison
+}
+
+// A block mined by an agent (or master node)
+message Block {
+    int64 index = 1;
+    string previous_hash = 2;
+    int64 timestamp = 3;
+    
+    // Who mined the block
+    string miner = 4;
+    
+    // Proof of Work / Proof of Stake components
+    int64 nonce = 5;
+    double stake = 6;
+    
+    // The actual context data being synchronized
+    repeated FileModification modifications = 7;
+    
+    // The hash of this block
+    string hash = 8;
+    
+    // Reward context from the master node if applicable
+    string reward_context = 9;
+}
+
+// The entire chain stored in the central master node
+message Blockchain {
+    repeated Block blocks = 1;
+}
